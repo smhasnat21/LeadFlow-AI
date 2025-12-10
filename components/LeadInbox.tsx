@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Search, Filter, Send, Sparkles, MoreHorizontal, Phone, Mail, 
-  MapPin, Calendar, CheckCircle2, AlertTriangle, User
+  MapPin, Calendar, CheckCircle2, AlertTriangle, User, FileText, MousePointer, Clock
 } from 'lucide-react';
 import { COLORS, MOCK_LEADS } from '../constants';
 import { Lead, Message, LeadStatus } from '../types';
@@ -69,7 +69,7 @@ const LeadInbox: React.FC = () => {
   const handleAnalyzeLead = async () => {
     if (!selectedLead) return;
     setIsAnalyzing(true);
-    const analysis = await analyzeLead(selectedLead.history, selectedLead.name);
+    const analysis = await analyzeLead(selectedLead.history, selectedLead.name, selectedLead.behavioralData);
     
     // Update Lead with new insights
     updateLeadData(selectedLead.id, {
@@ -257,6 +257,48 @@ const LeadInbox: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {/* Engagement Signals Section */}
+            {selectedLead.behavioralData && (
+              <div>
+                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Engagement Signals</h4>
+                <div className="grid grid-cols-2 gap-3 text-sm mb-3">
+                   <div className="bg-gray-50 p-2 rounded border border-gray-100">
+                      <div className="flex items-center space-x-1 mb-1 text-gray-500">
+                         <MousePointer className="w-3 h-3" />
+                         <p className="text-xs">Page Views</p>
+                      </div>
+                      <p className="font-semibold text-gray-800">{selectedLead.behavioralData.pageViews}</p>
+                   </div>
+                   <div className="bg-gray-50 p-2 rounded border border-gray-100">
+                      <div className="flex items-center space-x-1 mb-1 text-gray-500">
+                         <Clock className="w-3 h-3" />
+                         <p className="text-xs">Time on Site</p>
+                      </div>
+                      <p className="font-semibold text-gray-800">{selectedLead.behavioralData.timeOnSite}</p>
+                   </div>
+                </div>
+                {selectedLead.behavioralData.downloads.length > 0 && (
+                  <div className="bg-gray-50 p-3 rounded border border-gray-100">
+                     <div className="flex items-center space-x-2 mb-2 text-gray-500">
+                        <FileText className="w-3 h-3" />
+                        <p className="text-xs font-medium">Recent Downloads</p>
+                     </div>
+                     <ul className="text-xs text-gray-700 space-y-1 ml-1">
+                       {selectedLead.behavioralData.downloads.map((d, i) => (
+                         <li key={i} className="truncate">• {d}</li>
+                       ))}
+                     </ul>
+                  </div>
+                )}
+                {selectedLead.behavioralData.pagesVisited.length > 0 && (
+                   <div className="mt-2 text-[10px] text-gray-400">
+                     Visits: {selectedLead.behavioralData.pagesVisited.slice(0, 3).join(', ')}
+                     {selectedLead.behavioralData.pagesVisited.length > 3 && '...'}
+                   </div>
+                )}
+              </div>
+            )}
 
             <div>
               <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">AI Insights</h4>

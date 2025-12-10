@@ -21,6 +21,14 @@ export interface Message {
   timestamp: Date;
 }
 
+export interface BehavioralData {
+  pageViews: number;
+  timeOnSite: string; // e.g., "5m 30s"
+  downloads: string[]; // List of downloaded files
+  pagesVisited: string[]; // Key pages visited
+  lastVisit: Date;
+}
+
 export interface Lead {
   id: string;
   name: string;
@@ -34,6 +42,7 @@ export interface Lead {
   history: Message[];
   notes?: string;
   assignedTo?: string;
+  behavioralData?: BehavioralData;
 }
 
 export interface AnalyticsData {

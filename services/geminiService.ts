@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type, Schema } from "@google/genai";
-import { Message } from "../types";
+import { Message, BehavioralData } from "../types";
 
 // Safety check for API key
 const apiKey = process.env.API_KEY || '';
@@ -50,7 +50,8 @@ export const generateResponse = async (
 
 export const analyzeLead = async (
   history: Message[],
-  leadName: string
+  leadName: string,
+  behavioralData?: BehavioralData
 ): Promise<{ score: number; summary: string; nextAction: string }> => {
   if (!apiKey) {
     return { score: 0, summary: "API Key missing", nextAction: "Check Config" };
@@ -62,31 +63,51 @@ export const analyzeLead = async (
     .map((msg) => `${msg.sender.toUpperCase()}: ${msg.content}`)
     .join('\n');
 
+  const behavioralContext = behavioralData ? `
+    Digital Engagement Signals:
+    - Page Views: ${behavioralData.pageViews}
+    - Time on Site: ${behavioralData.timeOnSite}
+    - Downloads: ${behavioralData.downloads.join(', ') || 'None'}
+    - Key Pages Visited: ${behavioralData.pagesVisited.join(', ')}
+  ` : 'Digital Engagement Signals: None available (passive lead).';
+
   const responseSchema: Schema = {
     type: Type.OBJECT,
     properties: {
       score: {
         type: Type.NUMBER,
-        description: "A lead qualification score from 0 to 100 based on intent and budget signals.",
+        description: "A lead qualification score from 0 to 100 based on intent signals from conversation and website behavior.",
       },
       summary: {
         type: Type.STRING,
-        description: "A one sentence summary of the lead's needs.",
+        description: "A concise summary explaining the score, referencing specific behavioral signals (e.g. 'High score due to pricing page visit and whitepaper download').",
       },
       nextAction: {
         type: Type.STRING,
-        description: "Recommended next step (e.g., 'Schedule Demo', 'Send Pricing').",
+        description: "Recommended next step (e.g., 'Schedule Demo', 'Send Pricing', 'Nurture').",
       },
     },
     required: ["score", "summary", "nextAction"],
   };
 
   const prompt = `
-    Analyze this sales conversation for lead qualification.
-    Lead Name: ${leadName}
+    Analyze this sales conversation and digital engagement data for lead qualification.
     
-    Conversation:
+    Lead Context:
+    Name: ${leadName}
+    
+    ${behavioralContext}
+    
+    Conversation History:
     ${conversationText}
+    
+    Scoring Criteria:
+    - Assign higher scores (80-100) for high intent signals: visiting pricing/features pages, downloading whitepapers/case studies, high page view counts (>5), and positive conversation sentiment (asking for demo, pricing).
+    - Moderate scores (50-79) for general inquiries, fewer page views, or early stage research.
+    - Lower scores (<50) for vague inquiries, low engagement (low time on site), or unrelated questions.
+    
+    Task:
+    Provide a JSON response with the score, summary, and next action.
   `;
 
   try {

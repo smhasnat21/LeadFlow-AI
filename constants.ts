@@ -26,7 +26,14 @@ export const MOCK_LEADS: Lead[] = [
     assignedTo: 'Unassigned',
     history: [
       { id: 'm1', sender: 'user', content: 'Hi, I saw your pricing page and have a question about the Enterprise tier.', timestamp: new Date(Date.now() - 1000 * 60 * 30) },
-    ]
+    ],
+    behavioralData: {
+      pageViews: 12,
+      timeOnSite: '15m 20s',
+      downloads: ['Enterprise_Feature_Sheet.pdf', 'Q3_Case_Study.pdf'],
+      pagesVisited: ['/pricing', '/enterprise', '/contact'],
+      lastVisit: new Date()
+    }
   },
   {
     id: '2',
@@ -43,7 +50,14 @@ export const MOCK_LEADS: Lead[] = [
       { id: 'm2', sender: 'user', content: 'We are looking for a CRM solution for 50 seats. Can we get a demo?', timestamp: new Date(Date.now() - 1000 * 60 * 60 * 25) },
       { id: 'm3', sender: 'agent', content: 'Absolutely Michael, I can schedule that for you. How is Tuesday?', timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24) },
       { id: 'm4', sender: 'user', content: 'Tuesday works perfectly.', timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2) },
-    ]
+    ],
+    behavioralData: {
+      pageViews: 24,
+      timeOnSite: '45m 10s',
+      downloads: ['Implementation_Guide.pdf'],
+      pagesVisited: ['/demo-request', '/features', '/integrations/salesforce'],
+      lastVisit: new Date(Date.now() - 1000 * 60 * 60 * 2)
+    }
   },
   {
     id: '3',
@@ -58,7 +72,14 @@ export const MOCK_LEADS: Lead[] = [
     assignedTo: 'Unassigned',
     history: [
       { id: 'm5', sender: 'user', content: 'Do you guys do influencer collabs?', timestamp: new Date(Date.now() - 1000 * 60 * 5) },
-    ]
+    ],
+    behavioralData: {
+      pageViews: 2,
+      timeOnSite: '1m 30s',
+      downloads: [],
+      pagesVisited: ['/home', '/about'],
+      lastVisit: new Date(Date.now() - 1000 * 60 * 5)
+    }
   },
     {
     id: '4',
@@ -73,7 +94,14 @@ export const MOCK_LEADS: Lead[] = [
     assignedTo: 'Sarah Agent',
     history: [
       { id: 'm6', sender: 'user', content: 'Requesting quote for API integration.', timestamp: new Date(Date.now() - 1000 * 60 * 60 * 48) },
-    ]
+    ],
+    behavioralData: {
+      pageViews: 8,
+      timeOnSite: '12m 45s',
+      downloads: ['API_Documentation_v2.pdf'],
+      pagesVisited: ['/developers', '/api-docs', '/pricing'],
+      lastVisit: new Date(Date.now() - 1000 * 60 * 60 * 48)
+    }
   }
 ];
 
